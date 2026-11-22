@@ -1,6 +1,7 @@
 <template>
   <main>
     <Keycord />
+    <ColorSwatches />
   </main>
 </template>
 
