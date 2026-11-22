@@ -2,6 +2,7 @@
   <main>
     <Keycord />
     <ColorSwatches />
+    <SocialLinks />
   </main>
 </template>
 
