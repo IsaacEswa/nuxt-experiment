@@ -6,7 +6,7 @@ const { data: person } = await useFetch("/api/persons", {
 
 <template>
   <section class="keycord-wrapper">
-    <img
+    <NuxtImg
       class="keycord-image"
       src="/images/transparant-keycord.png"
       alt="Keycord"
@@ -29,7 +29,7 @@ const { data: person } = await useFetch("/api/persons", {
       />
       <NuxtImg
         v-else
-        class="mugshot placeholder"
+        class="mugshot"
         src="/images/mugshot-placeholder.jpeg.webp"
         width="112"
         height="128"
