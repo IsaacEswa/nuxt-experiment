@@ -1,3 +1,5 @@
 <template>
-  <Keycord />
+  <main>
+    <Keycord />
+  </main>
 </template>
