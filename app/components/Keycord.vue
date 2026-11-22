@@ -1,6 +1,6 @@
 <script setup>
 const { data: person } = await useFetch("/api/persons", {
-  pick: ["name", "team_s13", "fav_song"],
+  pick: ["name", "team_s13", "fav_song", "mugshot_year2"],
 });
 </script>
 
@@ -14,10 +14,26 @@ const { data: person } = await useFetch("/api/persons", {
 
     <div class="card">
       <h1>Squad member</h1>
-      <img
-        class="mugshot"
-        src="/images/Isaac.jpg"
-        alt="Afbeelding van Isaac Eswarapatham"
+      <NuxtPicture
+        v-if="person.mugshot_year2"
+        provider="directus"
+        :src="person.mugshot_year2"
+        :alt="`Afbeelding van ${person.name}`"
+        :img-attrs="{ class: 'mugshot' }"
+        format="avif,webp"
+        width="112"
+        height="128"
+        sizes="112px"
+        fit="cover"
+        quality="80"
+      />
+      <NuxtImg
+        v-else
+        class="mugshot placeholder"
+        src="/images/mugshot-placeholder.jpeg.webp"
+        width="112"
+        height="128"
+        :alt="`Er is geen afbeelding van ${person.name} beschikbaar`"
       />
 
       <div class="personal-information">
