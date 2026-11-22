@@ -1,3 +1,9 @@
+<script setup>
+const { data: person } = await useFetch("/api/persons", {
+  pick: ["name", "team_s13", "fav_song"],
+});
+</script>
+
 <template>
   <section class="keycord-wrapper">
     <img
@@ -19,21 +25,21 @@
           <li>
             <div class="personal-information-field">
               <h2>Name</h2>
-              <p>Isaac Eswarapatham</p>
+              <p>{{ person.name }}</p>
             </div>
           </li>
 
           <li>
             <div class="personal-information-field">
               <h2>Team</h2>
-              <p>CoffeeTime</p>
+              <p>{{ person.team_s13 }}</p>
             </div>
           </li>
 
           <li>
             <div class="personal-information-field">
               <h2>Song</h2>
-              <p>90210</p>
+              <p>{{ person.fav_song }}</p>
             </div>
           </li>
         </ul>
