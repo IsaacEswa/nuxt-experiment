@@ -1,0 +1,36 @@
+@font-face {
+  font-family: "Just Me Again Down Here";
+  src: url("/fonts/JustMeAgainDownHere-Regular.ttf") format("truetype");
+  /* font-family: "Just Me Again Down Here", serif; */
+}
+
+@font-face {
+  font-family: "Helvetica Neue";
+  src: url("/fonts/HelveticaNeueBold.otf") format("opentype");
+  /* font-family: "Helvetica Neue", sans-serif; */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+a {
+  font-weight: bold;
+  font-family: "Helvetica Neue", sans-serif;
+  letter-spacing: -5%;
+  text-transform: uppercase;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  opacity: 0;
+}
