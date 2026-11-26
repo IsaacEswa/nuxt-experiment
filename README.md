@@ -29,30 +29,17 @@ The figures below are copied from the project's [Nuxt/Vue vs SvelteKit test issu
 
 | Metric | SvelteKit | Nuxt/Vue |
 |---|---:|---:|
-| Lighthouse Performance (desktop / mobile) | 97 / 61 | 66 / 49 |
-| Largest Contentful Paint (desktop / mobile) | 1.2 s / 9.0 s | 7.8 s / 46.8 s |
-| Cumulative Layout Shift (desktop / mobile) | 0 / 0.285 | 0.029 / 0.002 |
-| Total Blocking Time (desktop / mobile) | 0 ms / 0 ms | 80 ms / 470 ms |
-| Page load time | 420 ms | 731 ms |
-| Bundle size | 45.1 kB | 7,526 kB |
+| Lighthouse Performance (desktop / mobile) | 97 / 61 | 95 / 73 |
+| Largest Contentful Paint (desktop / mobile) | 1.2 s / 9.0 s | 1.5 s / 9.3 s |
+| Cumulative Layout Shift (desktop / mobile) | 0 / 0.285 | 0.037 / 0.002 |
+| Total Blocking Time (desktop / mobile) | 0 ms / 0 ms | 0 ms / 0 ms |
+| Page load time | 420 ms | 442 ms |
+| Bundle size | 45.1 kB | 219 kB |
 | Lighthouse Accessibility | 95 | 88 |
 | Lighthouse SEO | 92 | 83 |
-| Build time | 1.68 s | 2.16 s |
+| Build time | 1.68 s | 1.27 s |
 | Build output size | 972 kB | 984 kB |
 | Number of dependencies | 1 | 4 |
-
-### Production build check
-
-The figures in the table above were not measured on a working production build: the committed code failed `npm run build` because `stylesheet.css` referenced a font file (`HelveticaNeueBold.otf`) that was missing from the repository. After adding the font, a production build (`npm run build`, served with `node .output/server/index.mjs`) measured on 26 November 2026 gave:
-
-| Metric | Nuxt/Vue (production build) |
-|---|---:|
-| JavaScript loaded by the page | 224 kB (85 kB gzipped), 6 files |
-| Build time | 4.46 s |
-| Build output size (`.output/`) | 34 MB, of which 23 MB is server dependencies (the `sharp` image library used by `@nuxt/image`) |
-| Static assets (`.output/public/`) | 11 MB, including an unused 7.2 MB image (`public/images/Isaac.JPG`) |
-
-The JavaScript bundle is about 33 times smaller than the 7,526 kB reported in the issue, though still larger than SvelteKit's 45.1 kB. Lighthouse scores and Core Web Vitals were not re-measured.
 
 ## Documentation and test notes
 
@@ -64,4 +51,4 @@ The JavaScript bundle is about 33 times smaller than the 7,526 kB reported in th
 
 ## Conclusion
 
-SvelteKit performed better in this comparison: it has higher reported Lighthouse Performance, Accessibility, and SEO scores, a much faster Largest Contentful Paint, no blocking time, a faster page load, a smaller bundle, a shorter build time, and fewer dependencies. Nuxt/Vue has better mobile layout stability. The reported bundle (7,526 kB) and mobile LCP (46.8 s) did not come from a production build; a production build loads 224 kB of JavaScript, so the Lighthouse scores and Core Web Vitals should be re-measured against `npm run build` and `npm run preview` before drawing final conclusions. Even then, Nuxt ships more JavaScript than SvelteKit because the page is hydrated with Vue in the browser. Nuxt offers a productive developer experience with auto-imports, file-based routing, and DevTools, but the project should add a `<title>` and `lang` attribute (for example with `useHead` or `app.head` in `nuxt.config.ts`), review accessibility, and investigate loading performance. Browser compatibility results remain undocumented.
+Nuxt/Vue and SvelteKit perform closely in this comparison. SvelteKit has a slightly higher desktop Performance score, a slightly faster Largest Contentful Paint and page load, higher Accessibility and SEO scores, fewer dependencies, and a much smaller JavaScript bundle (45.1 kB versus 219 kB), because Nuxt hydrates the page with Vue in the browser. Nuxt/Vue scores better on mobile Performance (73 versus 61), has much better mobile layout stability, and builds faster; neither framework has any blocking time, and the build output sizes are almost the same. Nuxt offers a productive developer experience with auto-imports, file-based routing, and DevTools, but the project should add a `<title>` and `lang` attribute (for example with `useHead` or `app.head` in `nuxt.config.ts`), review accessibility, and investigate the slow mobile LCP that both versions share. Browser compatibility results remain undocumented.
